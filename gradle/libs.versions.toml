@@ -1,0 +1,38 @@
+[versions]
+#core dependencies
+agp = "9.2.1"
+coreKtx = "1.18.0"
+activityCompose = "1.13.0"
+kotlin = "2.2.10"
+composeBom = "2026.02.01"
+
+#Appium-related
+allure = "2.18.1"
+junit = "5.10.0"
+assertj = "3.25.1"
+appiumJavaClient = "10.1.1"
+
+[libraries]
+#core
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+#testing
+allure-junit5 = { group = "io.qameta.allure", name = "allure-junit5", version.ref = "allure" }
+junit-jupiter = { group="org.junit.jupiter", name="junit-jupiter-api", version.ref="junit" }
+junit-params = { group="org.junit.jupiter", name="junit-jupiter-params", version.ref="junit" }
+junit-jupiter-engine = { group = "org.junit.jupiter", name = "junit-jupiter-engine", version.ref = "junit" }
+assertj = { group = "org.assertj", name = "assertj-core", version.ref =  "assertj"}
+appium-java-client = {group = "io.appium", name = "java-client", version.ref = "appiumJavaClient"}
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+
