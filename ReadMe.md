@@ -29,6 +29,8 @@ Amend ReadMe to include:
 
     Instructions for running the project (launch appium server → launch emulator → launch tests)
 
+Add allure to gitignore
+
 Add conditional testing (no point testing "easy" game screen if initial test fails to assert that 
 the screen is correct.)
 
