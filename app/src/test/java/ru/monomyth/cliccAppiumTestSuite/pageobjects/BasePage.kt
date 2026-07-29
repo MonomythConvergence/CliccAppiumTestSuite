@@ -1,19 +1,21 @@
 package ru.monomyth.cliccAppiumTestSuite.pageobjects
 
-import io.appium.java_client.TouchAction
 import io.appium.java_client.android.AndroidDriver
 import io.appium.java_client.android.nativekey.AndroidKey
 import io.appium.java_client.android.nativekey.KeyEvent
+import org.openqa.selenium.By
 import org.openqa.selenium.WebElement
 import org.openqa.selenium.support.ui.ExpectedConditions
 import org.openqa.selenium.support.ui.WebDriverWait
 import java.time.Duration
-import java.util.concurrent.TimeoutException
-import io.appium.java_client.touch.offset.PointOption
-import org.openqa.selenium.By
-import org.openqa.selenium.interactions.Action
 
-//todo add javadocs + mention the reason for all the overwrites (selenium)
+/**
+ * Base Page Object for the project
+ * Features both classic WebDriver wait-appended functions like click/sendKeys and Android-specific
+ * system actions (Back, Home from system UI, terminating/starting applications)
+ *
+ * @author MonomythConvergence
+ */
 open class BasePage(protected val driver: AndroidDriver) {
 
     protected val wait: WebDriverWait = WebDriverWait(driver, Duration.ofSeconds(5))

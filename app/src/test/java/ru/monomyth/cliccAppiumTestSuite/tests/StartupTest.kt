@@ -3,7 +3,12 @@ package ru.monomyth.cliccAppiumTestSuite.tests
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.api.MethodOrderer
+import org.junit.jupiter.api.Order
+import org.junit.jupiter.api.Tag
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.TestMethodOrder
+import org.junit.jupiter.api.condition.EnabledIf
 import ru.monomyth.cliccAppiumTestSuite.pageobjects.MainMenuPage
 
 /**
@@ -13,24 +18,42 @@ import ru.monomyth.cliccAppiumTestSuite.pageobjects.MainMenuPage
  * 2. Anything but an explicit user click on the "Agree" button results in popup re-appearing
  * on later launches
  *
+ * The first test (firstLaunchFeaturesAPopup) is critical
+ *
  * @author MonomythConverence
  */
-
+@TestMethodOrder(MethodOrderer.OrderAnnotation::class) // used to facilitate critical test running first
 class StartupTest : BaseTest() {
+
+    companion object {
+        var criticalTestPassed = false
+        @JvmStatic  // still needed despite being coded in Kotlin, otherwise @EnabledIf will fail
+        fun criticalTestPassed(): Boolean = criticalTestPassed
+    }
+
     @Test
     @DisplayName("New users are expected to be shown a popup on first launch")
+    @Order(1)
+    @Tag("critical")
     fun firstLaunchFeaturesAPopup() {
         val mainMenuPage = MainMenuPage(driver)
 
+        val popupVisibility = mainMenuPage.isDisplayed(mainMenuPage.popupAcceptButton)
+                && mainMenuPage.isDisplayed(mainMenuPage.popupDeclineButton)
+        if (popupVisibility) criticalTestPassed=true // now all the followup tests can be meaningfully ran.
+
         assertTrue(
-            mainMenuPage.isDisplayed(mainMenuPage.popupAcceptButton)
-                    && mainMenuPage.isDisplayed(mainMenuPage.popupDeclineButton),
-            "Popup was expected on the first launch but could not be detected"
+            popupVisibility,
+            "Critical: Popup was expected on the first launch but could not be detected" +
+                    "\nAborting subsequent popup tests"
         )
+
+
     }
 
     @Test
     @DisplayName("After clicking \"Agree\" on popup it no longer reappears on subsequent launches")
+    @EnabledIf("criticalTestPassed")
     fun clickingAgreeMakesPopupGoAway() {
         val mainMenuPage = MainMenuPage(driver)
         mainMenuPage.click(driver.findElement(mainMenuPage.popupAcceptButton))
@@ -43,6 +66,7 @@ class StartupTest : BaseTest() {
 
     @Test
     @DisplayName("If user relaunches the app when encountering the popup without any interactions with the app the popup re-appears")
+    @EnabledIf("criticalTestPassed")
     fun relaunchingAppOnPopupCausesItToReappear() {
         val mainMenuPage = MainMenuPage(driver)
         mainMenuPage.relaunchApp()
@@ -54,6 +78,7 @@ class StartupTest : BaseTest() {
 
     @Test
     @DisplayName("When clicking \"Decline\" on popup it does reappears on subsequent launch")
+    @EnabledIf("criticalTestPassed")
     fun clickingDeclineResultsInPopupReappearing() {
         val mainMenuPage = MainMenuPage(driver)
         mainMenuPage.click(driver.findElement(mainMenuPage.popupDeclineButton))
@@ -66,6 +91,7 @@ class StartupTest : BaseTest() {
 
     @Test
     @DisplayName("When dismissing the popup via clicking outside of its window it re-appears on subsequent launch")
+    @EnabledIf("criticalTestPassed")
     fun clickingOutsideOfPopupResultsInPopupReappearing() {
         val mainMenuPage = MainMenuPage(driver)
         mainMenuPage.tapBottomRight()
@@ -78,6 +104,7 @@ class StartupTest : BaseTest() {
 
     @Test
     @DisplayName("When dismissing the popup via back-press re-appears on subsequent launch")
+    @EnabledIf("criticalTestPassed")
     fun doingABackPressOnPopupResultsInPopupReappearing() {
         val mainMenuPage = MainMenuPage(driver)
         mainMenuPage.pressBack()

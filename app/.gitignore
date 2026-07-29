@@ -1,1 +1,8 @@
+# Allure Reports
+allure-results/
+allure-report/
+.allure/
+build/allure-results/
+build/allure-report/
+
 /build
