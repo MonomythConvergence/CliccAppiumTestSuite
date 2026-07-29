@@ -5,12 +5,23 @@ import io.appium.java_client.android.AndroidDriver
 import org.openqa.selenium.By
 
 /**
- * //todo
+ * Main menu's Page Object.
+ * Allows for interactions with game modes' buttons and the initial popup.
+ * TODO: will later feature working with options/sub-menu
+ *
+ * @author MonomythConvergence
  */
 class MainMenuPage(driver: AndroidDriver) : BasePage(driver) {
+    //popup selectors
     val popupDeclineButton: By = AppiumBy.xpath("//android.widget.Button[@text='Decline']")
     val popupAcceptButton: By = AppiumBy.xpath("//android.widget.Button[@text='Accept']")
-    val easyButton : By = AppiumBy.xpath("//android.widget.Button[@text='EASY']")
+
+    //main menu selectors
+    val easyButton: By = AppiumBy.xpath("//android.widget.Button[@text='EASY']")
+    val scoreValue: By =
+        AppiumBy.xpath("//android.widget.TextView[@resource-id='com.clicc:id/record_h']")
+
+    //sub-menu selectors
 
     /**
      * Clicks bottom-right space on the screen, used to dismiss popup window on startup.
@@ -23,5 +34,10 @@ class MainMenuPage(driver: AndroidDriver) : BasePage(driver) {
         val safeHeightCoordinate = (size.height * 0.9).toInt()
 
         tapCoordinates(safeWidthCoordinate, safeHeightCoordinate)
+    }
+
+    fun startEasyGame(): GamePage {
+        click(driver.findElement(easyButton))
+        return GamePage(driver)
     }
 }

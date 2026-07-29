@@ -7,7 +7,12 @@ import org.junit.jupiter.api.BeforeEach
 import java.net.URL
 import java.time.Duration
 
-//todo add docs here
+/**
+ * Base test class.
+ * Sets up the test environment (Appium settings, ensuring that apk is always installed fresh for modular testing)
+ *
+ * @author MonomythConvergence
+ */
 open class BaseTest {
     protected lateinit var driver: AndroidDriver
 

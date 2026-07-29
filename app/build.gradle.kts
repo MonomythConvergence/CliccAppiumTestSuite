@@ -11,7 +11,7 @@ android {
         }
     }
 
-    testOptions { //todo annotate if it works
+    testOptions {
         unitTests.all { it.useJUnitPlatform() }
     }
 
@@ -49,7 +49,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
-//    implementation(libs.androidx.compose.ui.graphics) // todo check if needed
+//    implementation(libs.androidx.compose.ui.graphics) // todo check if needed after adding an instruction compose screen
     implementation(libs.androidx.compose.ui.tooling.preview)
 //    implementation(libs.androidx.core.ktx) // todo check if needed
 //    androidTestImplementation(platform(libs.androidx.compose.bom)) // todo check if needed
